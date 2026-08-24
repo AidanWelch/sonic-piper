@@ -13,7 +13,7 @@ def piper(voice, text)
   if __FILE__ == $0
     sound_hash = Digest::SHA1.hexdigest("#{voice} #{text}")
   else
-    sound_hash = `python3 #{$hash_helper_dir}/hash_helper.py #{voice} #{text}`[0..-2]
+    sound_hash = `python3 #{$hash_helper_dir}/hash_helper.py #{voice} #{text}`.chomp
   end
   sound_path = "#{sound_cache_dir}/#{sound_hash}.wav" 
   voice_cache_dir = "#{cache_dir}/voices"
