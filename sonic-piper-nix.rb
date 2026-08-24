@@ -1,3 +1,4 @@
+require "digest"
 if __FILE__ == $0
   $dir = File.dirname(File.expand_path(__FILE__))
 else
@@ -8,7 +9,7 @@ end
 def piper(voice, text)
   cache_dir = "#{$dir}/.cache"
   sound_cache_dir = "#{cache_dir}/sounds"
-  sound_hash = `echo -n "#{voice} #{text}" | sha1sum | awk '{print $1}'`.chomp
+  sound_hash = Digest::SHA1.hexdigest("#{voice} #{text}")
   sound_path = "#{sound_cache_dir}/#{sound_hash}.wav" 
   voice_cache_dir = "#{cache_dir}/voices"
   system <<~CMD

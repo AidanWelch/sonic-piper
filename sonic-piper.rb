@@ -1,6 +1,6 @@
+require "digest"
 if __FILE__ == $0
   $dir = ARGV[0]
-  require "digest"
 else
   $dir = ENV["SONIC_PIPER_DIR"]
   assert $dir, "You must set the environment var SONIC_PIPER_DIR to the path of sonic piper" 
@@ -9,12 +9,7 @@ end
 def piper(voice, text)
   cache_dir = "#{$dir}/.cache"
   sound_cache_dir = "#{cache_dir}/sounds"
-  sound_hash = nil
-  if __FILE__ == $0
-    sound_hash = Digest::SHA1.hexdigest("#{voice} #{text}")
-  else
-    sound_hash = `python3 #{$hash_helper_dir}/hash_helper.py #{voice} #{text}`.chomp
-  end
+  sound_hash = Digest::SHA1.hexdigest("#{voice} #{text}")
   sound_path = "#{sound_cache_dir}/#{sound_hash}.wav" 
   voice_cache_dir = "#{cache_dir}/voices"
   system <<~CMD
